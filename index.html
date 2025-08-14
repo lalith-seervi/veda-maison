@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veda Maison - Creative Studio</title>
+    <meta name="description" content="Cinematic creative studio showcasing luxury brand experiences with advanced storytelling">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Locomotive Scroll CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Loading Screen with Cinematic Intro -->
+    <div id="loader" class="loader">
+        <div class="loader-content">
+            <div class="logo-morph">
+                <svg class="logo-svg" viewBox="0 0 200 60">
+                    <defs>
+                        <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#00d4ff;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#ff0080;stop-opacity:1" />
+                        </linearGradient>
+                        <filter id="glow">
+                            <feGaussianBlur stddeviation="4" result="coloredBlur"/>
+                            <feMerge> 
+                                <feMergeNode in="coloredBlur"/>
+                                <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                        </filter>
+                    </defs>
+                    <text x="100" y="35" text-anchor="middle" class="logo-text" fill="url(#logoGradient)" filter="url(#glow)">VEDA MAISON</text>
+                </svg>
+            </div>
+            <div class="hero-tagline">
+                <span class="tagline-word">CRAFTING</span>
+                <span class="tagline-word">DIGITAL</span>
+                <span class="tagline-word">LEGENDS</span>
+            </div>
+            <div class="loader-progress">
+                <div class="progress-bar"></div>
+                <div class="progress-text">0%</div>
+            </div>
+        </div>
+        
+        <!-- WebGL Canvas for Particle Background -->
+        <canvas id="particles-canvas" class="particles-canvas"></canvas>
+        
+        <div class="scroll-begin">
+            <div class="scroll-text">Scroll to Begin</div>
+            <div class="scroll-indicator-line"></div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" data-scroll data-scroll-sticky data-scroll-target="#container">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="#intro">VEDA MAISON</a>
+            </div>
+            <div class="nav-menu">
+                <a href="#narrative" class="nav-link">Story</a>
+                <a href="#gallery" class="nav-link">Work</a>
+                <a href="#lab" class="nav-link">Lab</a>
+                <a href="#culture" class="nav-link">Culture</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+            <div class="nav-burger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div id="container" data-scroll-container>
+        
+        <!-- 1. Intro Cinematic Section -->
+        <section id="intro" class="intro-section" data-scroll-section>
+            <div class="intro-content">
+                <h1 class="intro-title" data-scroll data-scroll-speed="2">
+                    <span class="title-line">WE CREATE</span>
+                    <span class="title-line gradient-text">DIGITAL</span>
+                    <span class="title-line">LEGENDS</span>
+                </h1>
+                <p class="intro-subtitle" data-scroll data-scroll-speed="1" data-scroll-delay="0.3">
+                    Immersive brand experiences that transcend reality and captivate audiences worldwide
+                </p>
+            </div>
+            
+            <!-- Three.js WebGL Canvas -->
+            <canvas id="webgl-canvas" class="webgl-canvas"></canvas>
+            
+            <div class="floating-elements">
+                <div class="floating-orb orb-1" data-scroll data-scroll-speed="3"></div>
+                <div class="floating-orb orb-2" data-scroll data-scroll-speed="-2"></div>
+                <div class="floating-orb orb-3" data-scroll data-scroll-speed="4"></div>
+            </div>
+        </section>
+
+        <!-- 2. Narrative Timeline (Horizontal Scroll) - FIXED SECTION -->
+        <section id="narrative" class="narrative-section" data-scroll-section>
+            <div class="narrative-container">
+                <div class="narrative-track">
+                    
+                    <!-- Slide 1: Vision -->
+                    <div class="narrative-slide active">
+                        <div class="slide-content">
+                            <div class="slide-media">
+                                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&h=600&fit=crop" alt="Vision - Team Collaboration" loading="lazy">
+                                <div class="media-overlay"></div>
+                            </div>
+                            <div class="slide-text">
+                                <h2>VISION</h2>
+                                <p>Every great brand begins with a vision that transcends the ordinary. We believe in creating experiences that resonate on a deeper level.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Slide 2: Strategy -->
+                    <div class="narrative-slide">
+                        <div class="slide-content">
+                            <div class="slide-media">
+                                <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?w=800&h=600&fit=crop" alt="Strategy - Planning Process" loading="lazy">
+                                <div class="media-overlay"></div>
+                            </div>
+                            <div class="slide-text">
+                                <h2>STRATEGY</h2>
+                                <p>Strategic thinking forms the foundation of every project. We analyze, plan, and execute with precision and creativity.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Slide 3: Design -->
+                    <div class="narrative-slide">
+                        <div class="slide-content">
+                            <div class="slide-media">
+                                <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&h=600&fit=crop" alt="Design - Creative Process" loading="lazy">
+                                <div class="media-overlay"></div>
+                            </div>
+                            <div class="slide-text">
+                                <h2>DESIGN</h2>
+                                <p>Meticulous attention to detail in every pixel, every interaction. Design is where strategy meets aesthetics.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Slide 4: Technology -->
+                    <div class="narrative-slide">
+                        <div class="slide-content">
+                            <div class="slide-media">
+                                <img src="https://images.unsplash.com/photo-1518709268805-4e9042af2176?w=800&h=600&fit=crop" alt="Technology - Digital Innovation" loading="lazy">
+                                <div class="media-overlay"></div>
+                            </div>
+                            <div class="slide-text">
+                                <h2>TECHNOLOGY</h2>
+                                <p>Cutting-edge technology powers our creative solutions. We blend innovation with artistry to deliver exceptional results.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Slide 5: Impact -->
+                    <div class="narrative-slide">
+                        <div class="slide-content">
+                            <div class="slide-media">
+                                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=600&fit=crop" alt="Impact - Results & Analytics" loading="lazy">
+                                <div class="media-overlay"></div>
+                            </div>
+                            <div class="slide-text">
+                                <h2>IMPACT</h2>
+                                <p>Creating experiences that resonate and inspire action. Measurable results that drive business growth and brand recognition.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Slide 6: Legacy -->
+                    <div class="narrative-slide">
+                        <div class="slide-content">
+                            <div class="slide-media">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&h=600&fit=crop" alt="Legacy - Long-term Success" loading="lazy">
+                                <div class="media-overlay"></div>
+                            </div>
+                            <div class="slide-text">
+                                <h2>LEGACY</h2>
+                                <p>Building digital monuments that stand the test of time. Creating lasting impressions that define brand identity for years to come.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+                
+                <!-- Navigation Dots -->
+                <div class="narrative-navigation">
+                    <div class="nav-dots">
+                        <div class="nav-dot active" data-slide="0"></div>
+                        <div class="nav-dot" data-slide="1"></div>
+                        <div class="nav-dot" data-slide="2"></div>
+                        <div class="nav-dot" data-slide="3"></div>
+                        <div class="nav-dot" data-slide="4"></div>
+                        <div class="nav-dot" data-slide="5"></div>
+                    </div>
+                    
+                    <!-- Progress Bar -->
+                    <div class="narrative-progress">
+                        <div class="progress-line">
+                            <div class="progress-fill"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Dynamic Project Gallery -->
+        <section id="gallery" class="gallery-section" data-scroll-section>
+            <div class="container">
+                <h2 class="section-title" data-scroll data-scroll-speed="1">
+                    <span class="title-word">FEATURED</span>
+                    <span class="title-word gradient-text">WORK</span>
+                </h2>
+                
+                <div class="gallery-grid">
+                    <!-- Large Project -->
+                    <div class="gallery-item large-item" data-scroll data-scroll-speed="0.8">
+                        <div class="item-media">
+                            <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&h=600&fit=crop" alt="Luxury Fashion Brand" loading="lazy">
+                            <div class="liquid-overlay"></div>
+                        </div>
+                        <div class="item-info">
+                            <h3>ETHEREAL FASHION</h3>
+                            <p>Luxury E-commerce Experience</p>
+                            <span class="item-category">Branding • E-commerce • Motion</span>
+                        </div>
+                        <div class="item-number">01</div>
+                    </div>
+                    
+                    <!-- Medium Project -->
+                    <div class="gallery-item medium-item" data-scroll data-scroll-speed="0.6">
+                        <div class="item-media">
+                            <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=800&h=600&fit=crop" alt="Tech Platform" loading="lazy">
+                            <div class="liquid-overlay"></div>
+                        </div>
+                        <div class="item-info">
+                            <h3>NEXUS PLATFORM</h3>
+                            <p>AI-Driven Interface Design</p>
+                            <span class="item-category">UX/UI • Development</span>
+                        </div>
+                        <div class="item-number">02</div>
+                    </div>
+                    
+                    <!-- Small Project -->
+                    <div class="gallery-item small-item" data-scroll data-scroll-speed="0.4">
+                        <div class="item-media">
+                            <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=800&h=600&fit=crop" alt="Entertainment Studio" loading="lazy">
+                            <div class="liquid-overlay"></div>
+                        </div>
+                        <div class="item-info">
+                            <h3>AURORA STUDIOS</h3>
+                            <p>Immersive Brand Identity</p>
+                            <span class="item-category">Branding • Motion</span>
+                        </div>
+                        <div class="item-number">03</div>
+                    </div>
+                    
+                    <!-- Wide Project -->
+                    <div class="gallery-item wide-item" data-scroll data-scroll-speed="0.7">
+                        <div class="item-media">
+                            <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=800&h=600&fit=crop" alt="Architecture Firm" loading="lazy">
+                            <div class="liquid-overlay"></div>
+                        </div>
+                        <div class="item-info">
+                            <h3>ZENITH ARCHITECTS</h3>
+                            <p>3D Portfolio Showcase</p>
+                            <span class="item-category">3D • WebGL • Development</span>
+                        </div>
+                        <div class="item-number">04</div>
+                    </div>
+                    
+                    <!-- Tall Project -->
+                    <div class="gallery-item tall-item" data-scroll data-scroll-speed="0.5">
+                        <div class="item-media">
+                            <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&h=600&fit=crop" alt="Luxury Hotel" loading="lazy">
+                            <div class="liquid-overlay"></div>
+                        </div>
+                        <div class="item-info">
+                            <h3>SERENITY RESORT</h3>
+                            <p>Hospitality Digital Experience</p>
+                            <span class="item-category">Branding • UX/UI</span>
+                        </div>
+                        <div class="item-number">05</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Case Study Deep Dive -->
+        <section id="case-study" class="case-study-section" data-scroll-section>
+            <div class="case-hero">
+                <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1920&h=1080&fit=crop" alt="Case Study Hero" class="case-video" data-scroll data-scroll-speed="0.5">
+                <div class="case-overlay"></div>
+                <div class="case-content">
+                    <h2 class="case-title" data-scroll data-scroll-speed="2">ETHEREAL FASHION</h2>
+                    <p class="case-subtitle" data-scroll data-scroll-speed="1.5">Redefining luxury e-commerce through immersive storytelling</p>
+                </div>
+            </div>
+            
+            <div class="case-details">
+                <div class="container">
+                    <div class="case-info-grid">
+                        <div class="case-text" data-scroll data-scroll-speed="0.8">
+                            <h3>The Challenge</h3>
+                            <p>Creating a digital experience that captures the essence of haute couture while driving conversions in the competitive luxury fashion market.</p>
+                        </div>
+                        <div class="case-stats" data-scroll data-scroll-speed="0.6">
+                            <div class="stat-item">
+                                <span class="stat-number">300%</span>
+                                <span class="stat-label">Conversion Increase</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">15s</span>
+                                <span class="stat-label">Avg. Session Time</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">50k+</span>
+                                <span class="stat-label">Monthly Users</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="case-gallery">
+                <div class="case-image" data-scroll data-scroll-speed="0.4">
+                    <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&h=600&fit=crop" alt="Case Study Detail">
+                </div>
+                <div class="case-image" data-scroll data-scroll-speed="0.7">
+                    <img src="https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?w=800&h=600&fit=crop" alt="Case Study Detail">
+                </div>
+                <div class="case-image" data-scroll data-scroll-speed="0.3">
+                    <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=800&h=600&fit=crop" alt="Case Study Detail">
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Interactive Lab Section -->
+        <section id="lab" class="lab-section" data-scroll-section>
+            <div class="container">
+                <h2 class="section-title" data-scroll data-scroll-speed="1">
+                    <span class="title-word">CREATIVE</span>
+                    <span class="title-word gradient-text">LAB</span>
+                </h2>
+                
+                <div class="lab-experiments">
+                    <!-- WebGL Shader Experiment -->
+                    <div class="experiment-item shader-exp" data-scroll data-scroll-speed="0.8">
+                        <canvas id="shader-canvas" class="experiment-canvas"></canvas>
+                        <div class="experiment-info">
+                            <h3>Liquid Distortion</h3>
+                            <p>Interactive WebGL shader experiment</p>
+                            <div class="experiment-controls">
+                                <input type="range" id="distortion-slider" min="0" max="100" value="50">
+                                <label>Distortion Intensity</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 3D Model Viewer -->
+                    <div class="experiment-item model-exp" data-scroll data-scroll-speed="0.6">
+                        <canvas id="model-canvas" class="experiment-canvas"></canvas>
+                        <div class="experiment-info">
+                            <h3>3D Brand Sculpture</h3>
+                            <p>Drag to rotate • Scroll to zoom</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Particle System -->
+                    <div class="experiment-item particle-exp" data-scroll data-scroll-speed="0.4">
+                        <canvas id="particle-canvas" class="experiment-canvas"></canvas>
+                        <div class="experiment-info">
+                            <h3>Neural Network Viz</h3>
+                            <p>AI-inspired particle connections</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Studio Culture -->
+        <section id="culture" class="culture-section" data-scroll-section>
+            <div class="container">
+                <h2 class="section-title" data-scroll data-scroll-speed="1">
+                    <span class="title-word">STUDIO</span>
+                    <span class="title-word gradient-text">CULTURE</span>
+                </h2>
+                
+                <div class="culture-collage">
+                    <div class="collage-item item-1" data-scroll data-scroll-speed="0.8">
+                        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&h=400&fit=crop" alt="Studio Culture - Creative Process">
+                        <div class="item-overlay">
+                            <span>Creative Process</span>
+                        </div>
+                    </div>
+                    
+                    <div class="collage-item item-2" data-scroll data-scroll-speed="0.6">
+                        <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=600&h=400&fit=crop" alt="Behind the Scenes - Team Meeting">
+                        <div class="item-overlay">
+                            <span>Behind the Scenes</span>
+                        </div>
+                    </div>
+                    
+                    <div class="collage-item item-3" data-scroll data-scroll-speed="0.4">
+                        <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=600&h=400&fit=crop" alt="Team Collaboration">
+                        <div class="item-overlay">
+                            <span>Team Collaboration</span>
+                        </div>
+                    </div>
+                    
+                    <div class="collage-item item-4" data-scroll data-scroll-speed="0.7">
+                        <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?w=600&h=400&fit=crop" alt="Innovation Lab">
+                        <div class="item-overlay">
+                            <span>Innovation Lab</span>
+                        </div>
+                    </div>
+                    
+                    <div class="collage-item item-5" data-scroll data-scroll-speed="0.3">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=400&fit=crop" alt="Awards & Recognition">
+                        <div class="item-overlay">
+                            <span>Awards & Recognition</span>
+                        </div>
+                    </div>
+                    
+                    <div class="collage-item item-6" data-scroll data-scroll-speed="0.5">
+                        <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=600&h=400&fit=crop" alt="Global Reach">
+                        <div class="item-overlay">
+                            <span>Global Reach</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Contact Section -->
+        <section id="contact" class="contact-section" data-scroll-section>
+            <div class="container">
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <h2 class="section-title" data-scroll data-scroll-speed="1">
+                            <span class="title-word">LET'S CREATE</span>
+                            <span class="title-word gradient-text">SOMETHING</span>
+                            <span class="title-word">LEGENDARY</span>
+                        </h2>
+                        
+                        <p class="contact-description" data-scroll data-scroll-speed="0.8">
+                            Ready to transform your vision into a digital masterpiece? Our team of creative technologists is standing by to craft your next breakthrough experience.
+                        </p>
+                        
+                        <div class="contact-details">
+                            <div class="contact-item" data-scroll data-scroll-speed="0.6">
+                                <h4>Start a Project</h4>
+                                <a href="mailto:create@vedamaison.com">create@vedamaison.com</a>
+                            </div>
+                            <div class="contact-item" data-scroll data-scroll-speed="0.4">
+                                <h4>General Inquiries</h4>
+                                <a href="mailto:hello@vedamaison.com">hello@vedamaison.com</a>
+                            </div>
+                            <div class="contact-item" data-scroll data-scroll-speed="0.2">
+                                <h4>Location</h4>
+                                <p>New York • London • Tokyo</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-form-wrapper" data-scroll data-scroll-speed="0.5">
+                        <form class="contact-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="name">Name</label>
+                                    <input type="text" id="name" name="name" required>
+                                    <div class="input-line"></div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">Email</label>
+                                    <input type="email" id="email" name="email" required>
+                                    <div class="input-line"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="company">Company</label>
+                                <input type="text" id="company" name="company">
+                                <div class="input-line"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="budget">Project Budget</label>
+                                <select id="budget" name="budget">
+                                    <option value="">Select Budget Range</option>
+                                    <option value="50k-100k">$50k - $100k</option>
+                                    <option value="100k-250k">$100k - $250k</option>
+                                    <option value="250k+">$250k+</option>
+                                </select>
+                                <div class="input-line"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="message">Project Details</label>
+                                <textarea id="message" name="message" rows="4" required></textarea>
+                                <div class="input-line"></div>
+                            </div>
+                            
+                            <button type="submit" class="submit-btn">
+                                <span class="btn-text">Send Project Brief</span>
+                                <div class="btn-bg"></div>
+                                <div class="btn-arrow">→</div>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Background Motion Canvas -->
+            <canvas id="contact-bg-canvas" class="contact-bg-canvas"></canvas>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer" data-scroll-section>
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-logo">
+                        <h3>VEDA MAISON</h3>
+                        <p>Where creativity meets technology to forge digital legends.</p>
+                    </div>
+                    
+                    <div class="footer-links">
+                        <div class="footer-column">
+                            <h4>Services</h4>
+                            <a href="#gallery">Brand Identity</a>
+                            <a href="#gallery">Digital Experiences</a>
+                            <a href="#gallery">3D & Motion</a>
+                            <a href="#gallery">Web Development</a>
+                        </div>
+                        
+                        <div class="footer-column">
+                            <h4>Connect</h4>
+                            <a href="#" target="_blank">Instagram</a>
+                            <a href="#" target="_blank">Behance</a>
+                            <a href="#" target="_blank">LinkedIn</a>
+                            <a href="#" target="_blank">Twitter</a>
+                        </div>
+                        
+                        <div class="footer-column">
+                            <h4>Awards</h4>
+                            <span>Awwwards SOTD x12</span>
+                            <span>CSS Design Awards</span>
+                            <span>FWA of the Day x8</span>
+                            <span>Webby Awards</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="footer-bottom">
+                    <p>&copy; 2025 Veda Maison. All rights reserved.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link">IG</a>
+                        <a href="#" class="social-link">BE</a>
+                        <a href="#" class="social-link">LI</a>
+                        <a href="#" class="social-link">TW</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.140.0/build/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/TextPlugin.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
